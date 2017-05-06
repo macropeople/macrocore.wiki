@@ -1,4 +1,4 @@
-Much quality.  Many standards.  The Macro People CORE library exists to save time and development effort!  Contributions are welcomed.
+Much quality.  Many standards.  The **mpcore** library exists to save time and development effort!  Contributions are welcomed.
 
 # Components
 
@@ -48,7 +48,7 @@ The above can be done directly in your sas program, via an autoexec, or an initi
  - no trailing empty lines
 
 ## Header Properties
-The mpcore documentation is created using [doxygen](http://www.stack.nl/~dimitri/doxygen/).  A full list of attributes can be found [here](http://www.stack.nl/~dimitri/doxygen/manual/commands.html) but the following are most relevant:
+The **mpcore** documentation is created using [doxygen](http://www.stack.nl/~dimitri/doxygen/).  A full list of attributes can be found [here](http://www.stack.nl/~dimitri/doxygen/manual/commands.html) but the following are most relevant:
 
  - file.  This needs to be present in order to be recognised by doxygen.
  - brief. This is a short (one sentence) description of the macro.
