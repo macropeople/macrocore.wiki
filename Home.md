@@ -1,9 +1,32 @@
 Much quality.  Many standards.  The Macro People CORE library exists to save time and development effort!  Contributions are welcomed.
 
-# Installation
-First, download the repo to a location your SAS system can access. Then add the following to your autoexec (or equivalent):
+# Components
 
-    options insert=(sasautos="/your/local/path/to/core/sasautos");
+**Base** library
+ * OS independent
+ * Not metadata aware 
+ * No X command
+ * Prefixes:  _mf_, _mp_
+
+**Meta** library
+ * OS independent
+ * Metadata aware 
+ * No X command
+ * Prefixes: _mm_
+
+**Windows** and **Unix** libraries:
+ * OS specific
+ * Metadata aware 
+ * X command enabled
+ * Prefixes: _mw_,_mu_
+
+# Installation
+First, download the repo to a location your SAS system can access. Then update your sasautos path to include the components you wish to have available,eg:
+
+    options insert=(sasautos="/your/path/mpcore/base");
+    options insert=(sasautos="/your/path/mpcore/meta");
+
+The above can be done directly in your sas program, via an autoexec, or an initialisation program.  
 
 # Standards
 
@@ -12,9 +35,11 @@ First, download the repo to a location your SAS system can access. Then add the 
  - one macro per file
  - filenames must be lowercase
  - prefixes:
-  - _mf_ for macro functions (can be used in open code)
-  - _mp_ for macro procedures (which generate sas code)
-  - _mm_ for metadata macros (interface with the metadata server).
+   - _mf_ for macro functions (can be used in open code).
+   - _mp_ for macro procedures (which generate sas code)
+   - _mm_ for metadata macros (interface with the metadata server).
+   - _mw_ for macros that only work in Windows (should work in ALL versions of windows)
+   - _mu_ for macros that only work in Unix type environments (should work in ALL types of unix environment)
  - follow verb-noun convention 
  - unix style line endings (lf)
  - individual lines should be no more than 80 characters long
@@ -23,7 +48,7 @@ First, download the repo to a location your SAS system can access. Then add the 
  - no trailing empty lines
 
 ## Header Properties
-The MP-Core documentation is created using [doxygen](http://www.stack.nl/~dimitri/doxygen/).  A full list of attributes can be found [here](http://www.stack.nl/~dimitri/doxygen/manual/commands.html) but the following are most relevant for MP-Core:
+The mpcore documentation is created using [doxygen](http://www.stack.nl/~dimitri/doxygen/).  A full list of attributes can be found [here](http://www.stack.nl/~dimitri/doxygen/manual/commands.html) but the following are most relevant:
 
  - file.  This needs to be present in order to be recognised by doxygen.
  - brief. This is a short (one sentence) description of the macro.
@@ -45,6 +70,9 @@ All macros must be documented in the doxygen format.
 *  Mandatory parameters should be positional, all optional parameters should be keyword (var=) style.
 *  All dataset references to be 2 level (eg `work.blah`, not `blah`).
 
+# General Notes
+
+* All macros should be compatible with SAS from support level B and above (so currently 9.2 and later)
 
 # Release Strategy
 
