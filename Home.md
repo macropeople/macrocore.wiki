@@ -69,6 +69,7 @@ All macros must be documented in the doxygen format.
 *  All macros should be defined with brackets, even if no variables are needed - ie `%macro x();` not `%macro x;`
 *  Mandatory parameters should be positional, all optional parameters should be keyword (var=) style.
 *  All dataset references to be 2 level (eg `work.blah`, not `blah`).
+*  Avoid naming collisions!  All macro variables should be local scope.  Use system generated work tables where possible - eg `data ; set sashelp.class; run;  data &output;  set &syslast; run;`
 
 # General Notes
 
